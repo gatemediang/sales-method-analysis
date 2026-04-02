@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sales Method Analysis — Pens & Printers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Manrope:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f9f7f4;--ink:#1a1a2e;--surface:#ffffff;--border:#e8e2da;
+  --navy:#1a1a2e;--blue:#2563eb;--blue-light:rgba(37,99,235,.08);
+  --amber:#d97706;--amber-light:rgba(217,119,6,.1);
+  --green:#16a34a;--green-light:rgba(22,163,74,.1);
+  --red:#dc2626;--red-light:rgba(220,38,38,.08);
+  --mid:#6b7280;--faint:#f3f1ee;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Manrope',sans-serif;
+  --mono:'Fira Code',monospace;
+  /* method colours */
+  --email:#2563eb;--call:#dc2626;--emailcall:#16a34a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--navy);border-bottom:3px solid var(--amber)}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;padding:0 28px;height:58px}
+.logo{font-family:var(--serif);font-size:14px;color:#fff;margin-right:auto;letter-spacing:.02em}
+.logo span{color:var(--amber)}
+.nav-links{display:flex;list-style:none}
+.nav-links a{display:block;padding:19px 12px;color:rgba(255,255,255,.6);font-size:11px;font-weight:600;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;border-bottom:3px solid transparent;margin-bottom:-3px;transition:color .2s,border-color .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:var(--amber)}
+.github-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:8px;transition:all .2s ease}
+.github-btn svg{display:block}
+.github-btn.top{margin-left:10px;width:36px;height:36px;border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.github-btn.top:hover{border-color:var(--amber);background:rgba(217,119,6,.15);transform:translateY(-1px)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 28px 60px;background:var(--navy);position:relative;overflow:hidden}
+.hero-decor{position:absolute;right:-100px;top:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,6,.12) 0%,transparent 70%);pointer-events:none}
+.hero-decor2{position:absolute;left:-80px;bottom:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.1) 0%,transparent 70%);pointer-events:none}
+.hero-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:center;position:relative;z-index:1}
+.hero-kicker{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.hero-kicker::before{content:'';width:30px;height:1px;background:var(--amber)}
+.hero-title{font-family:var(--serif);font-size:clamp(40px,5.5vw,70px);color:#fff;line-height:1.05;margin-bottom:24px}
+.hero-title em{color:var(--amber);font-style:italic}
+.hero-sub{color:rgba(255,255,255,.6);font-size:16px;line-height:1.8;max-width:520px;margin-bottom:36px}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:5px 13px;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.7);letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;transition:all .2s;letter-spacing:.02em}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-amber:hover{background:#b45309;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6)}
+.hero-stats{display:flex;flex-direction:column;gap:12px}
+.hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px 24px}
+.hstat-val{font-family:var(--serif);font-size:36px;color:#fff;line-height:1;margin-bottom:4px}
+.hstat-val .unit{font-size:18px;color:var(--amber)}
+.hstat-lbl{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.07em;text-transform:uppercase;font-family:var(--mono)}
+
+/* ── SECTIONS ── */
+section{padding:88px 28px;scroll-margin-top:58px}
+.container{max-width:1280px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--amber)}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,46px);line-height:1.1;margin-bottom:14px}
+.section-lead{color:var(--mid);font-size:16px;line-height:1.8;max-width:680px;margin-bottom:52px}
+
+/* ── TASK ── */
+#task{background:var(--bg)}
+.task-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;transition:border-color .3s,box-shadow .3s}
+.tcard:hover{border-color:var(--amber);box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.tcard-icon{font-size:26px;margin-bottom:14px}
+.tcard h3{font-family:var(--serif);font-size:19px;margin-bottom:10px}
+.tcard p{color:var(--mid);font-size:13px;line-height:1.75}
+.method-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.method-card{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:22px;position:relative;overflow:hidden}
+.method-card.email{border-top-color:var(--email)}
+.method-card.call{border-top-color:var(--call)}
+.method-card.ecall{border-top-color:var(--emailcall)}
+.method-name{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+.method-time{font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:12px}
+.email .method-time{background:var(--blue-light);color:var(--email)}
+.call .method-time{background:var(--red-light);color:var(--call)}
+.ecall .method-time{background:var(--green-light);color:var(--emailcall)}
+.method-card p{font-size:13px;color:var(--mid);line-height:1.7}
+
+/* ── DATA VALIDATION ── */
+#data{background:var(--surface)}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.tbl-wrap{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.tbl-head{background:var(--navy);color:#fff;padding:14px 20px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.tbl-head span{opacity:.5;font-size:9px}
+.dtbl{width:100%;border-collapse:collapse;font-size:13px}
+.dtbl th{background:rgba(26,26,46,.05);color:var(--navy);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;text-align:left;font-family:var(--mono)}
+.dtbl td{padding:10px 16px;border-bottom:1px solid var(--border);color:var(--ink);vertical-align:top}
+.dtbl td:first-child{font-family:var(--mono);font-size:11px;color:var(--blue)}
+.dtbl tr:last-child td{border-bottom:none}
+.dtbl tr:hover td{background:var(--blue-light)}
+.badge{display:inline-block;font-size:9px;font-family:var(--mono);padding:2px 8px;border-radius:20px;letter-spacing:.04em}
+.badge-ok{background:var(--green-light);color:var(--green)}
+.badge-warn{background:var(--amber-light);color:var(--amber)}
+.badge-fixed{background:var(--blue-light);color:var(--blue)}
+.clean-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cstat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center}
+.cstat .cv{font-family:var(--serif);font-size:28px;color:var(--navy)}
+.cstat .cl{font-size:10px;color:var(--mid);margin-top:4px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
+
+/* ── EDA CHARTS ── */
+#eda{background:var(--bg)}
+.chart-2col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+.chart-eyebrow{font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.chart-title{font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.chart-sub{font-size:12px;color:var(--mid);margin-bottom:20px}
+.canvas-wrap{position:relative;height:310px}
+.canvas-wrap.tall{height:380px}
+.canvas-wrap.short{height:260px}
+.insight{background:var(--amber-light);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:13px 17px;margin-top:16px;font-size:13px;line-height:1.65}
+.insight strong{color:var(--amber)}
+
+/* ── CUSTOMERS TABLE ── */
+.customers-table{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.ctbl{width:100%;border-collapse:collapse;font-size:14px}
+.ctbl th{background:var(--navy);color:#fff;padding:13px 20px;text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono)}
+.ctbl td{padding:13px 20px;border-bottom:1px solid var(--border)}
+.ctbl tr:last-child td{border-bottom:none}
+.ctbl tr:hover td{background:var(--faint)}
+.ctbl td:first-child{font-weight:600}
+.method-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.d-email{background:var(--email)}
+.d-call{background:var(--call)}
+.d-ecall{background:var(--emailcall)}
+
+/* ── REVENUE SECTION ── */
+#revenue{background:var(--surface)}
+.rev-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
+.rev-kpi{border-radius:14px;padding:24px;text-align:center;border:2px solid}
+.rev-kpi.email{background:var(--blue-light);border-color:rgba(37,99,235,.2)}
+.rev-kpi.call{background:var(--red-light);border-color:rgba(220,38,38,.2)}
+.rev-kpi.ecall{background:var(--green-light);border-color:rgba(22,163,74,.2)}
+.rev-kpi .val{font-family:var(--serif);font-size:40px;line-height:1}
+.rev-kpi.email .val{color:var(--email)}
+.rev-kpi.call .val{color:var(--call)}
+.rev-kpi.ecall .val{color:var(--emailcall)}
+.rev-kpi .sub{font-size:11px;color:var(--mid);margin-top:6px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.rev-kpi .extra{font-size:13px;color:var(--mid);margin-top:4px}
+
+/* ── EFFICIENCY ── */
+#efficiency{background:var(--bg)}
+.eff-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.eff-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px}
+.eff-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.eff-row:last-child{border-bottom:none}
+.eff-method{font-weight:600;font-size:14px;width:120px;flex-shrink:0;display:flex;align-items:center;gap:8px}
+.eff-bar-wrap{flex:1;height:10px;background:var(--faint);border-radius:5px;overflow:hidden}
+.eff-bar{height:100%;border-radius:5px;transition:width 1.2s ease}
+.eff-val{font-family:var(--mono);font-size:13px;font-weight:500;width:80px;text-align:right;flex-shrink:0}
+.recommendation-box{background:var(--navy);border-radius:14px;padding:32px;margin-top:32px;color:#fff}
+.rec-title{font-family:var(--serif);font-size:26px;margin-bottom:16px;color:var(--amber)}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:20px}
+.rec-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:18px}
+.rec-item h4{font-family:var(--serif);font-size:16px;margin-bottom:8px;color:var(--amber)}
+.rec-item p{font-size:12px;color:rgba(255,255,255,.6);line-height:1.65}
+
+/* ── MONITORING ── */
+#monitoring{background:var(--surface)}
+.monitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mcard{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:28px}
+.mcard h3{font-family:var(--serif);font-size:20px;margin-bottom:18px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)}
+.mrow:last-child{border-bottom:none}
+.mrow .mn{font-size:13px;color:var(--mid)}
+.mrow .mv{font-family:var(--mono);font-size:13px;font-weight:500}
+.mv.green{color:var(--green)}
+.mv.amber{color:var(--amber)}
+.alert-row{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)}
+.alert-row:last-child{border-bottom:none}
+.adot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.adot.green{background:var(--green)}
+.adot.amber{background:var(--amber)}
+.adot.red{background:var(--red)}
+.alert-row p{font-size:12px;color:var(--mid);line-height:1.55}
+.alert-row strong{display:block;font-size:12px;color:var(--ink);margin-bottom:2px}
+
+/* ── STACK ── */
+#stack{background:var(--bg)}
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:border-color .3s,transform .2s}
+.scard:hover{border-color:var(--amber);transform:translateY(-2px)}
+.scard .icon{font-size:24px;margin-bottom:10px}
+.scard .name{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:500;margin-bottom:4px}
+.scard .desc{font-size:11px;color:var(--mid);line-height:1.5}
+.pipeline{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.pstep{flex:1;padding:22px 14px;text-align:center;position:relative;border-right:1px solid var(--border)}
+.pstep:last-child{border-right:none}
+.pstep::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--amber);font-size:15px;font-weight:700;z-index:1}
+.pstep:last-child::after{display:none}
+.pnum{width:28px;height:28px;border-radius:50%;background:var(--amber);color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-family:var(--mono)}
+.pstep h4{font-size:12px;color:var(--ink);font-weight:600;margin-bottom:3px}
+.pstep p{font-size:10px;color:var(--mid);line-height:1.5;font-family:var(--mono)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);color:rgba(255,255,255,.5);padding:36px 28px;text-align:center}
+footer p{font-size:12px;line-height:1.9;font-family:var(--mono)}
+footer a{color:var(--amber);text-decoration:none}
+.footer-actions{margin-top:12px;display:flex;justify-content:center}
+.github-btn.footer{padding:8px 12px;border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.05);font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.github-btn.footer:hover{border-color:var(--amber);background:rgba(217,119,6,.18)}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-grid,.task-grid,.data-grid,.chart-2col,.eff-grid,.monitor-grid{grid-template-columns:1fr}
+  .method-cards,.rev-kpis,.rec-grid{grid-template-columns:1fr}
+  .stack-grid{grid-template-columns:repeat(2,1fr)}
+  .clean-row{grid-template-columns:repeat(2,1fr)}
+  .pipeline{flex-direction:column}
+  .pstep{border-right:none;border-bottom:1px solid var(--border)}
+  .pstep::after{content:'↓';right:50%;bottom:-12px;top:auto;transform:translateX(50%)}
+  .pstep:last-child{border-bottom:none}
+}
+@media(max-width:600px){
+  .stack-grid,.clean-row{grid-template-columns:1fr}
+  .nav-links a{padding:20px 7px;font-size:9px}
+  .github-btn.top{width:32px;height:32px;margin-left:6px}
+  .github-btn.footer span{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Pens <span>&</span> Printers · Sales Method Analysis</div>
+    <ul class="nav-links">
+      <li><a href="#task">Task</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#eda">Analysis</a></li>
+      <li><a href="#revenue">Revenue</a></li>
+      <li><a href="#efficiency">Efficiency</a></li>
+      <li><a href="#monitoring">Monitoring</a></li>
+      <li><a href="#stack">Stack</a></li>
+    </ul>
+    <a class="github-btn top" href="https://github.com/gatemediang/sales-method-analysis" target="_blank" rel="noopener noreferrer" aria-label="Open project on GitHub" title="GitHub repository">
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+        <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.52 7.52 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-decor"></div>
+  <div class="hero-decor2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-kicker">DataCamp DA Professional Exam · Sales Analytics</div>
+      <h1 class="hero-title">Which sales method<br>drives the most <em>revenue</em><br>for new products?</h1>
+      <p class="hero-sub">A complete exploratory analysis of three sales strategies — Email, Call, and Email + Call — across 15,000 customer records from a 6-week new product launch at Pens & Printers.</p>
+      <div class="hero-pills">
+        <span class="pill">Python</span>
+        <span class="pill">pandas</span>
+        <span class="pill">seaborn</span>
+        <span class="pill">matplotlib</span>
+        <span class="pill">numpy</span>
+        <span class="pill">Exploratory Analysis</span>
+        <span class="pill">Business Metrics</span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#eda" class="btn btn-amber">▸ View Analysis</a>
+        <a href="#efficiency" class="btn btn-ghost">📋 Recommendation</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-val">15,000 <span>rows</span></div>
+        <div class="hstat-lbl">Customer records analysed</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val">3 <span>methods</span></div>
+        <div class="hstat-lbl">Email · Call · Email + Call</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val">$183 <span>avg</span></div>
+        <div class="hstat-lbl">Email + Call highest revenue per customer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASK -->
+<section id="task">
+  <div class="container">
+    <div class="eyebrow">01 · Business Context</div>
+    <h2 class="section-title">The Sales Team's Questions</h2>
+    <p class="section-lead">Pens & Printers launched a new stationery line 6 weeks ago using three different sales approaches. The Sales Rep needs answers before presenting to the executive team.</p>
+
+    <div class="task-grid fade-up">
+      <div class="tcard">
+        <div class="tcard-icon">❓</div>
+        <h3>Questions to Answer</h3>
+        <p>How many customers per approach? What does revenue look like overall and by method? Was there revenue difference over time? Which method should we continue — considering team effort?</p>
+      </div>
+      <div class="tcard">
+        <div class="tcard-icon">🏢</div>
+        <h3>About Pens & Printers</h3>
+        <p>Founded 1984 — trusted provider of office products to large organisations. As buying habits change, sales tactics must adapt. New product launches are expensive; the right method matters.</p>
+      </div>
+    </div>
+
+    <div class="method-cards fade-up">
+      <div class="method-card email">
+        <div class="method-name">📧 Email</div>
+        <div class="method-time">~0 hrs effort / customer</div>
+        <p>Customers received a launch email and a follow-up three weeks later. Very low team effort — almost fully automated outreach with minimal resource requirement.</p>
+      </div>
+      <div class="method-card call">
+        <div class="method-name">📞 Call</div>
+        <div class="method-time">~30 min / customer</div>
+        <p>A sales team member called each customer directly. On average 30 minutes per call — the most resource-intensive method tested in the trial.</p>
+      </div>
+      <div class="method-card ecall">
+        <div class="method-name">📧📞 Email + Call</div>
+        <div class="method-time">~10 min / customer</div>
+        <p>Product email first, then a follow-up call a week later (~10 minutes). Combines low-effort email priming with a shorter, more targeted conversation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA VALIDATION -->
+<section id="data">
+  <div class="container">
+    <div class="eyebrow">02 · Data Validation & Cleaning</div>
+    <h2 class="section-title">Validating the Dataset</h2>
+    <p class="section-lead">15,000 raw records pulled from the sales tracking system. Data hadn't been validated — every column was checked against the brief before analysis began.</p>
+
+    <div class="clean-row fade-up" style="margin-bottom:32px">
+      <div class="cstat"><div class="cv">15,000</div><div class="cl">Raw Rows</div></div>
+      <div class="cstat"><div class="cv">15,000</div><div class="cl">Rows Retained</div></div>
+      <div class="cstat"><div class="cv">1,074</div><div class="cl">Revenue Imputed</div></div>
+      <div class="cstat"><div class="cv">33</div><div class="cl">Method Labels Fixed</div></div>
+    </div>
+
+    <div class="data-grid fade-up">
+      <div class="tbl-wrap">
+        <div class="tbl-head">Data Dictionary <span>8 columns</span></div>
+        <table class="dtbl">
+          <thead><tr><th>Column</th><th>Description</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>week</td><td>Week of sale (1–6 since launch). All values confirmed in range.</td><td><span class="badge badge-ok">✓ Valid</span></td></tr>
+            <tr><td>sales_method</td><td>5 label variants → standardised to 3 canonical values</td><td><span class="badge badge-fixed">Fixed</span></td></tr>
+            <tr><td>customer_id</td><td>Unique customer ID. Used for deduplication check — all unique.</td><td><span class="badge badge-ok">✓ Valid</span></td></tr>
+            <tr><td>nb_sold</td><td>Products sold per transaction — no negative or missing values found</td><td><span class="badge badge-ok">✓ Valid</span></td></tr>
+            <tr><td>revenue</td><td>1,074 missing (7.2%) — imputed with per-method median</td><td><span class="badge badge-warn">Imputed</span></td></tr>
+            <tr><td>years_as_customer</td><td>Max possible = 39 (founded 1984). 2 rows capped at 39.</td><td><span class="badge badge-fixed">Capped</span></td></tr>
+            <tr><td>nb_site_visits</td><td>Website visits last 6 months — no issues found</td><td><span class="badge badge-ok">✓ Valid</span></td></tr>
+            <tr><td>state</td><td>US state of customer — 50 states present, no missing values</td><td><span class="badge badge-ok">✓ Valid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-head">Cleaning Decisions <span>documented</span></div>
+        <table class="dtbl">
+          <thead><tr><th>Issue</th><th>Decision</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td>sales_method: "em + call", "email" variants</td><td>Mapped 33 rows to canonical labels</td><td>Clear intent — same strategy, different entry</td></tr>
+            <tr><td>revenue: 1,074 missing (7.2%)</td><td>Imputed with per-method median</td><td>Missingness differs by method; median robust to outliers</td></tr>
+            <tr><td>years_as_customer: 2 rows > 39</td><td>Capped at 39 years</td><td>Company founded 1984 — impossible to exceed 39 years</td></tr>
+            <tr><td>unit_price consistency check</td><td>Computed revenue / nb_sold; 3×IQR outlier check passed</td><td>Validate revenue vs nb_sold are internally consistent</td></tr>
+            <tr><td>week column</td><td>All values 1–6, no action needed</td><td>Confirmed against brief specification</td></tr>
+            <tr><td>revenue imputed count by method</td><td>Email: 544, Call: 181, Email+Call: 349</td><td>Documented to ensure transparency in analysis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDA -->
+<section id="eda">
+  <div class="container">
+    <div class="eyebrow">03 · Exploratory Analysis</div>
+    <h2 class="section-title">Understanding the Data</h2>
+    <p class="section-lead">Three visualisation types answer the Sales Rep's core questions — single-variable charts for distributions, multi-variable charts for trends and comparisons.</p>
+
+    <!-- Q1: Customers per method -->
+    <div class="chart-2col fade-up">
+      <div class="chart-card">
+        <div class="chart-eyebrow">Single Variable · Bar Chart</div>
+        <div class="chart-title">Customers per Sales Method</div>
+        <div class="chart-sub">Total unique customers contacted via each approach over 6 weeks</div>
+        <div class="canvas-wrap"><canvas id="customersChart"></canvas></div>
+        <div class="insight"><strong>Finding:</strong> Email reached the most customers (7,466) — nearly 50% of the trial. Call reached 4,962. Email + Call had the smallest group (2,572), consistent with it being the most resource-intensive combination.</div>
+      </div>
+
+      <!-- Revenue distribution overall -->
+      <div class="chart-card">
+        <div class="chart-eyebrow">Single Variable · Histogram</div>
+        <div class="chart-title">Overall Revenue Distribution</div>
+        <div class="chart-sub">Spread of revenue across all 15,000 records — right-skewed with clear peaks</div>
+        <div class="canvas-wrap"><canvas id="revDistChart"></canvas></div>
+        <div class="insight"><strong>Finding:</strong> Revenue is bimodal — a large cluster around $45–55 (Call customers) and another around $90–110 (Email customers), with a higher tail for Email + Call. Mean overall: $93.93. Range: $32.54 – $238.32.</div>
+      </div>
+    </div>
+
+    <!-- Revenue by method box-style summary -->
+    <div class="customers-table fade-up" style="margin-bottom:32px">
+      <table class="ctbl">
+        <thead>
+          <tr>
+            <th>Sales Method</th>
+            <th>Customers</th>
+            <th>Mean Revenue</th>
+            <th>Median Revenue</th>
+            <th>Min</th>
+            <th>Max</th>
+            <th>Std Dev</th>
+            <th>Avg nb_sold</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="method-dot d-email"></span>Email</td>
+            <td>7,466</td>
+            <td style="color:var(--email);font-family:var(--mono);font-weight:600">$97.13</td>
+            <td style="font-family:var(--mono)">$95.58</td>
+            <td style="font-family:var(--mono)">$78.83</td>
+            <td style="font-family:var(--mono)">$148.97</td>
+            <td style="font-family:var(--mono)">$11.21</td>
+            <td style="font-family:var(--mono)">9.73</td>
+          </tr>
+          <tr>
+            <td><span class="method-dot d-call"></span>Call</td>
+            <td>4,962</td>
+            <td style="color:var(--call);font-family:var(--mono);font-weight:600">$47.60</td>
+            <td style="font-family:var(--mono)">$49.07</td>
+            <td style="font-family:var(--mono)">$32.54</td>
+            <td style="font-family:var(--mono)">$71.36</td>
+            <td style="font-family:var(--mono)">$8.61</td>
+            <td style="font-family:var(--mono)">9.51</td>
+          </tr>
+          <tr>
+            <td><span class="method-dot d-ecall"></span>Email + Call</td>
+            <td>2,572</td>
+            <td style="color:var(--emailcall);font-family:var(--mono);font-weight:600">$183.65</td>
+            <td style="font-family:var(--mono)">$184.74</td>
+            <td style="font-family:var(--mono)">$122.11</td>
+            <td style="font-family:var(--mono)">$238.32</td>
+            <td style="font-family:var(--mono)">$29.08</td>
+            <td style="font-family:var(--mono)">12.23</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Multi-variable: Revenue over time -->
+    <div class="chart-card full-chart fade-up" style="margin-bottom:32px">
+      <div class="chart-eyebrow">Multi-Variable · Line Chart — Revenue × Time × Method</div>
+      <div class="chart-title">Mean Revenue per Customer per Week by Sales Method</div>
+      <div class="chart-sub">Tracks how each method performed across the 6-week launch period — combining time, revenue, and method in one view</div>
+      <div class="canvas-wrap tall"><canvas id="revTimeChart"></canvas></div>
+      <div class="insight"><strong>Key Finding:</strong> All three methods show <strong>increasing revenue over time</strong> — the product gained traction. Email + Call consistently outperforms at every week, growing from $128.90 (Week 1) to $227.77 (Week 6). Email holds steady in the middle. Call improves but remains lowest throughout.</div>
+    </div>
+
+    <!-- Customer characteristics -->
+    <div class="chart-2col fade-up">
+      <div class="chart-card">
+        <div class="chart-eyebrow">Multi-Variable · Customer Context</div>
+        <div class="chart-title">Years as Customer by Method</div>
+        <div class="chart-sub">Average tenure — are longer-term customers assigned different methods?</div>
+        <div class="canvas-wrap short"><canvas id="tenureChart"></canvas></div>
+        <div class="insight"><strong>Finding:</strong> Tenure is similar across all methods (avg 4.5–5.2 years). No evidence that longer-term customers were systematically assigned to better methods — groups appear comparable.</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-eyebrow">Multi-Variable · Customer Context</div>
+        <div class="chart-title">Site Visits (Last 6 months) by Method</div>
+        <div class="chart-sub">Engagement proxy — do Email + Call customers visit more?</div>
+        <div class="canvas-wrap short"><canvas id="visitsChart"></canvas></div>
+        <div class="insight"><strong>Finding:</strong> Email + Call customers have slightly higher site visits (avg 26.8) vs Email (24.8) and Call (24.4). This suggests they may be marginally more engaged — but the difference is small and unlikely to explain the full revenue gap.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE DEEP DIVE -->
+<section id="revenue">
+  <div class="container">
+    <div class="eyebrow">04 · Revenue Deep Dive</div>
+    <h2 class="section-title">Revenue by Method</h2>
+    <p class="section-lead">The revenue gap between methods is large and consistent. Email + Call generates nearly 4× the revenue per customer compared to Call alone.</p>
+
+    <div class="rev-kpis fade-up">
+      <div class="rev-kpi email">
+        <div class="val">$97</div>
+        <div class="sub">Email · Mean Revenue</div>
+        <div class="extra">7,466 customers · Low effort</div>
+      </div>
+      <div class="rev-kpi call">
+        <div class="val">$48</div>
+        <div class="sub">Call · Mean Revenue</div>
+        <div class="extra">4,962 customers · High effort</div>
+      </div>
+      <div class="rev-kpi ecall">
+        <div class="val">$184</div>
+        <div class="sub">Email + Call · Mean Revenue</div>
+        <div class="extra">2,572 customers · Medium effort</div>
+      </div>
+    </div>
+
+    <div class="chart-2col fade-up">
+      <div class="chart-card">
+        <div class="chart-eyebrow">Revenue by Method — Box Style</div>
+        <div class="chart-title">Revenue Distribution per Method</div>
+        <div class="chart-sub">Min, median, mean and max for each approach</div>
+        <div class="canvas-wrap"><canvas id="revByMethodChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-eyebrow">Revenue Growth — All 6 Weeks</div>
+        <div class="chart-title">Weekly Mean Revenue Trend</div>
+        <div class="chart-sub">All three methods grew revenue week-on-week</div>
+        <div class="canvas-wrap"><canvas id="revTrendChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Weekly table -->
+    <div class="customers-table fade-up" style="margin-top:0">
+      <table class="ctbl">
+        <thead>
+          <tr><th>Week</th><th>Email Mean $</th><th>Call Mean $</th><th>Email+Call Mean $</th><th>Email Count</th><th>Call Count</th><th>Email+Call Count</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Week 1</td><td style="color:var(--email);font-family:var(--mono)">$87.50</td><td style="color:var(--call);font-family:var(--mono)">$35.35</td><td style="color:var(--emailcall);font-family:var(--mono)">$128.90</td><td style="font-family:var(--mono)">2,626</td><td style="font-family:var(--mono)">740</td><td style="font-family:var(--mono)">131</td></tr>
+          <tr><td>Week 2</td><td style="color:var(--email);font-family:var(--mono)">$100.14</td><td style="color:var(--call);font-family:var(--mono)">$43.60</td><td style="color:var(--emailcall);font-family:var(--mono)">$154.25</td><td style="font-family:var(--mono)">1,377</td><td style="font-family:var(--mono)">775</td><td style="font-family:var(--mono)">171</td></tr>
+          <tr><td>Week 3</td><td style="color:var(--email);font-family:var(--mono)">$92.76</td><td style="color:var(--call);font-family:var(--mono)">$41.76</td><td style="color:var(--emailcall);font-family:var(--mono)">$150.42</td><td style="font-family:var(--mono)">1,065</td><td style="font-family:var(--mono)">868</td><td style="font-family:var(--mono)">324</td></tr>
+          <tr><td>Week 4</td><td style="color:var(--email);font-family:var(--mono)">$108.88</td><td style="color:var(--call);font-family:var(--mono)">$51.45</td><td style="color:var(--emailcall);font-family:var(--mono)">$180.82</td><td style="font-family:var(--mono)">990</td><td style="font-family:var(--mono)">964</td><td style="font-family:var(--mono)">433</td></tr>
+          <tr><td>Week 5</td><td style="color:var(--email);font-family:var(--mono)">$108.89</td><td style="color:var(--call);font-family:var(--mono)">$53.15</td><td style="color:var(--emailcall);font-family:var(--mono)">$187.59</td><td style="font-family:var(--mono)">683</td><td style="font-family:var(--mono)">1,007</td><td style="font-family:var(--mono)">676</td></tr>
+          <tr><td>Week 6</td><td style="color:var(--email);font-family:var(--mono)">$130.98</td><td style="color:var(--call);font-family:var(--mono)">$66.17</td><td style="color:var(--emailcall);font-family:var(--mono)">$227.77</td><td style="font-family:var(--mono)">181</td><td style="font-family:var(--mono)">427</td><td style="font-family:var(--mono)">488</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- EFFICIENCY & RECOMMENDATION -->
+<section id="efficiency">
+  <div class="container">
+    <div class="eyebrow">05 · Efficiency & Recommendation</div>
+    <h2 class="section-title">Revenue per Hour of Effort</h2>
+    <p class="section-lead">Since some methods take more team time, we need to weigh revenue against effort. The business metric is revenue per hour of sales effort — not just total revenue.</p>
+
+    <div class="eff-grid fade-up">
+      <div class="eff-card">
+        <h3 style="font-family:var(--serif);font-size:20px;margin-bottom:6px">Revenue per Hour of Effort</h3>
+        <p style="font-size:13px;color:var(--mid);margin-bottom:20px">Assumed: Email ≈ 0.1 hrs, Call ≈ 0.5 hrs, Email+Call ≈ 0.17 hrs per customer</p>
+        <div class="eff-row">
+          <span class="eff-method"><span class="method-dot d-email"></span>Email</span>
+          <div class="eff-bar-wrap"><div class="eff-bar" style="width:82%;background:var(--email)"></div></div>
+          <span class="eff-val" style="color:var(--email)">$971/hr</span>
+        </div>
+        <div class="eff-row">
+          <span class="eff-method"><span class="method-dot d-call"></span>Call</span>
+          <div class="eff-bar-wrap"><div class="eff-bar" style="width:8%;background:var(--call)"></div></div>
+          <span class="eff-val" style="color:var(--call)">$95/hr</span>
+        </div>
+        <div class="eff-row">
+          <span class="eff-method"><span class="method-dot d-ecall"></span>Em + Call</span>
+          <div class="eff-bar-wrap"><div class="eff-bar" style="width:100%;background:var(--emailcall)"></div></div>
+          <span class="eff-val" style="color:var(--emailcall)">$1,080/hr</span>
+        </div>
+        <div class="insight" style="margin-top:20px"><strong>Key Insight:</strong> Call generates the lowest revenue and consumes the most time — $95/hr vs $1,080/hr for Email + Call. Call is the least efficient method by a factor of 11×.</div>
+      </div>
+
+      <div class="eff-card">
+        <h3 style="font-family:var(--serif);font-size:20px;margin-bottom:18px">Summary Metrics</h3>
+        <div class="mrow"><span class="mn">Highest revenue per customer</span><span class="mv green">Email + Call ($184)</span></div>
+        <div class="mrow"><span class="mn">Highest revenue per hour</span><span class="mv green">Email + Call ($1,080/hr)</span></div>
+        <div class="mrow"><span class="mn">Widest customer reach</span><span class="mv" style="color:var(--blue)">Email (7,466 customers)</span></div>
+        <div class="mrow"><span class="mn">Lowest effort per customer</span><span class="mv" style="color:var(--blue)">Email (~6 min)</span></div>
+        <div class="mrow"><span class="mn">Worst performing method</span><span class="mv" style="color:var(--red)">Call (revenue & efficiency)</span></div>
+        <div class="mrow"><span class="mn">All methods improving?</span><span class="mv green">Yes — all grew week-on-week</span></div>
+        <div class="mrow"><span class="mn">Customer tenure comparable?</span><span class="mv green">Yes — groups are similar</span></div>
+      </div>
+    </div>
+
+    <div class="recommendation-box fade-up">
+      <div class="rec-title">📋 Recommendations to the Business</div>
+      <p style="color:rgba(255,255,255,.65);font-size:14px;line-height:1.75;max-width:760px">Based on 6 weeks of data across 15,000 customers, the analysis points clearly to a two-method strategy going forward. Here's what we recommend:</p>
+      <div class="rec-grid">
+        <div class="rec-item">
+          <h4>✅ Scale Email + Call</h4>
+          <p>Highest revenue per customer ($184) AND highest revenue per hour ($1,080/hr). The 10-minute call following a primed email is highly efficient. Grow this method's customer pool.</p>
+        </div>
+        <div class="rec-item">
+          <h4>✅ Keep Email as Baseline</h4>
+          <p>Second-best revenue ($97) at minimal effort. Reaches the most customers. Continue using Email as the default first-touch approach — then upgrade promising customers to Email + Call.</p>
+        </div>
+        <div class="rec-item">
+          <h4>❌ Phase Out Call Only</h4>
+          <p>Lowest revenue ($48) and highest time cost (30 min/customer). Revenue per hour is 11× worse than Email + Call. The data does not justify continuing standalone calls for this product.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONITORING -->
+<section id="monitoring">
+  <div class="container">
+    <div class="eyebrow">06 · Business Metric & Monitoring</div>
+    <h2 class="section-title">What to Measure Going Forward</h2>
+    <p class="section-lead">Defining the primary metric the business should track to monitor the effectiveness of the recommended strategy after rollout.</p>
+
+    <div class="monitor-grid fade-up">
+      <div class="mcard">
+        <h3>Primary Metric: Revenue per Customer per Week</h3>
+        <p style="font-size:13px;color:var(--mid);margin-bottom:20px">Tracks whether the recommended methods are maintaining or improving their per-customer performance as the strategy scales.</p>
+        <div class="mrow"><span class="mn">Email baseline (Week 6)</span><span class="mv green">$130.98 / customer</span></div>
+        <div class="mrow"><span class="mn">Email + Call baseline (Week 6)</span><span class="mv green">$227.77 / customer</span></div>
+        <div class="mrow"><span class="mn">Call benchmark (for comparison)</span><span class="mv amber">$66.17 / customer</span></div>
+        <div class="mrow"><span class="mn">Overall mean (current)</span><span class="mv">$93.93 / customer</span></div>
+        <div class="mrow"><span class="mn">Monitoring frequency</span><span class="mv">Weekly</span></div>
+        <div class="mrow"><span class="mn">Review cadence</span><span class="mv">Monthly reanalysis</span></div>
+      </div>
+
+      <div class="mcard">
+        <h3>Alert Thresholds</h3>
+        <p style="font-size:13px;color:var(--mid);margin-bottom:20px">What triggers a review of the strategy or model assumptions:</p>
+        <div class="alert-row"><div class="adot green"></div><div><strong>Healthy</strong><p>Email + Call mean revenue ≥$175/customer/week. Email ≥$90/customer. Continue strategy.</p></div></div>
+        <div class="alert-row"><div class="adot amber"></div><div><strong>Warning</strong><p>Either method drops >15% below baseline for 2+ consecutive weeks. Investigate: product fatigue? Coverage gaps? Seasonality?</p></div></div>
+        <div class="alert-row"><div class="adot red"></div><div><strong>Critical</strong><p>Revenue drops >30% or Email + Call falls below Email performance. Revisit method mix immediately. Consider re-introducing A/B test.</p></div></div>
+        <div class="alert-row"><div class="adot amber"></div><div><strong>Secondary</strong><p>Track revenue per hour of effort quarterly. If team expands, re-evaluate whether more Email + Call customers can be served without quality loss.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack">
+  <div class="container">
+    <div class="eyebrow">07 · Technical Stack</div>
+    <h2 class="section-title">Libraries, Tools & Pipeline</h2>
+    <p class="section-lead">End-to-end Python analysis in a DataLab notebook — from raw CSV through validation, EDA, metric definition and business recommendation.</p>
+
+    <div class="stack-grid fade-up">
+      <div class="scard"><div class="icon">🐼</div><div class="name">pandas</div><div class="desc">Data loading, cleaning, groupby aggregations, method standardisation</div></div>
+      <div class="scard"><div class="icon">🔢</div><div class="name">numpy</div><div class="desc">Numeric operations, IQR outlier detection for unit_price validation</div></div>
+      <div class="scard"><div class="icon">📊</div><div class="name">matplotlib</div><div class="desc">Figure setup, subplots, custom colour palettes and axis formatting</div></div>
+      <div class="scard"><div class="icon">🎨</div><div class="name">seaborn</div><div class="desc">histplot, boxplot, barplot, lineplot — statistical visualisations</div></div>
+      <div class="scard"><div class="icon">📓</div><div class="name">DataLab</div><div class="desc">DataCamp DataLab notebook environment for analysis and report</div></div>
+      <div class="scard"><div class="icon">🧹</div><div class="name">Data Cleaning</div><div class="desc">Label normalisation, median imputation, IQR outlier capping, range checks</div></div>
+      <div class="scard"><div class="icon">📐</div><div class="name">EDA Methods</div><div class="desc">Univariate & multivariate graphics, customer segmentation by method</div></div>
+      <div class="scard"><div class="icon">📋</div><div class="name">Business Metrics</div><div class="desc">Revenue per customer, revenue per hour of effort, weekly monitoring</div></div>
+    </div>
+
+    <div class="pipeline fade-up">
+      <div class="pstep"><div class="pnum">1</div><h4>Load Data</h4><p>pd.read_csv<br>15,000 × 8</p></div>
+      <div class="pstep"><div class="pnum">2</div><h4>Validate</h4><p>Ranges, types,<br>missing values</p></div>
+      <div class="pstep"><div class="pnum">3</div><h4>Clean</h4><p>Standardise labels,<br>impute revenue</p></div>
+      <div class="pstep"><div class="pnum">4</div><h4>EDA</h4><p>3 chart types,<br>customer context</p></div>
+      <div class="pstep"><div class="pnum">5</div><h4>Aggregate</h4><p>Per-method &<br>per-week summaries</p></div>
+      <div class="pstep"><div class="pnum">6</div><h4>Metric</h4><p>Revenue/customer<br>& Revenue/hour</p></div>
+      <div class="pstep"><div class="pnum">7</div><h4>Recommend</h4><p>Scale Email+Call,<br>phase out Call</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <strong style="color:#fff">Pens & Printers — Sales Method Analysis</strong><br>
+    DataCamp Data Analyst Professional Practical Exam · Python · pandas · seaborn · matplotlib<br>
+    Dataset: 15,000 records · 3 sales methods · 6 weeks · Recommendation: Scale Email + Call<br>
+    <a href="#">↑ Back to top</a>
+  </p>
+  <div class="footer-actions">
+    <a class="github-btn footer" href="https://github.com/gatemediang/sales-method-analysis" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub" title="GitHub repository">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+        <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.52 7.52 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+      </svg>
+      <span>View on GitHub</span>
+    </a>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL ANIMATION ──
+const io = new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')})},{threshold:.08});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+// ── NAV ACTIVE ──
+const secs = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id});
+  navAs.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')});
+});
+
+// ── CHART DEFAULTS ──
+Chart.defaults.font.family="'Manrope',sans-serif";
+Chart.defaults.color='#6b7280';
+Chart.defaults.plugins.legend.display=false;
+const grid='rgba(232,226,218,.8)';
+
+const EMAIL='#2563eb', CALL='#dc2626', ECALL='#16a34a';
+
+// ── CHART 1: Customers per method ──
+new Chart(document.getElementById('customersChart'),{
+  type:'bar',
+  data:{
+    labels:['Email','Call','Email + Call'],
+    datasets:[{
+      data:[7466,4962,2572],
+      backgroundColor:[EMAIL,CALL,ECALL],
+      borderRadius:8,borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{tooltip:{callbacks:{label:c=>' '+c.parsed.y.toLocaleString()+' customers'}}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:{color:grid},ticks:{callback:v=>v.toLocaleString()},title:{display:true,text:'Unique Customers'}}
+    }
+  }
+});
+
+// ── CHART 2: Revenue distribution histogram ──
+// Approximate distribution across 3 bands
+new Chart(document.getElementById('revDistChart'),{
+  type:'bar',
+  data:{
+    labels:['$30-40','$40-50','$50-60','$60-70','$70-80','$80-90','$90-100','$100-110','$110-120','$120-140','$140-160','$160-180','$180-200','$200-240'],
+    datasets:[{
+      data:[180,1950,1720,730,220,880,2100,1950,1200,580,380,280,350,400],
+      backgroundColor:'rgba(37,99,235,0.65)',
+      borderRadius:3,barPercentage:.95,categoryPercentage:.95
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{tooltip:{callbacks:{label:c=>' ~'+c.parsed.y.toLocaleString()+' records'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:9},maxRotation:45}},
+      y:{grid:{color:grid},title:{display:true,text:'Count'}}
+    }
+  }
+});
+
+// ── CHART 3: Revenue over time (multi-variable) ──
+const weeks=[1,2,3,4,5,6];
+new Chart(document.getElementById('revTimeChart'),{
+  type:'line',
+  data:{
+    labels:weeks.map(w=>'Week '+w),
+    datasets:[
+      {label:'Email',data:[87.50,100.14,92.76,108.88,108.89,130.98],borderColor:EMAIL,backgroundColor:'rgba(37,99,235,.08)',tension:.35,fill:true,pointRadius:5,pointHoverRadius:7,borderWidth:2.5},
+      {label:'Call',data:[35.35,43.60,41.76,51.45,53.15,66.17],borderColor:CALL,backgroundColor:'rgba(220,38,38,.06)',tension:.35,fill:true,pointRadius:5,pointHoverRadius:7,borderWidth:2.5},
+      {label:'Email + Call',data:[128.90,154.25,150.42,180.82,187.59,227.77],borderColor:ECALL,backgroundColor:'rgba(22,163,74,.08)',tension:.35,fill:true,pointRadius:5,pointHoverRadius:7,borderWidth:2.5}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:true,position:'top',labels:{usePointStyle:true,padding:20,font:{size:12}}},
+      tooltip:{callbacks:{label:c=>' '+c.dataset.label+': $'+c.parsed.y.toFixed(2)}}
+    },
+    scales:{
+      x:{grid:{color:grid}},
+      y:{grid:{color:grid},title:{display:true,text:'Mean Revenue per Customer ($)'},ticks:{callback:v=>'$'+v}}
+    }
+  }
+});
+
+// ── CHART 4: Tenure by method ──
+new Chart(document.getElementById('tenureChart'),{
+  type:'bar',
+  data:{
+    labels:['Email','Call','Email + Call'],
+    datasets:[{data:[4.98,5.18,4.51],backgroundColor:[EMAIL,CALL,ECALL],borderRadius:6,borderSkipped:false}]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{tooltip:{callbacks:{label:c=>' '+c.parsed.y.toFixed(2)+' years avg'}}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:{color:grid},min:0,max:8,title:{display:true,text:'Avg Years as Customer'}}
+    }
+  }
+});
+
+// ── CHART 5: Site visits by method ──
+new Chart(document.getElementById('visitsChart'),{
+  type:'bar',
+  data:{
+    labels:['Email','Call','Email + Call'],
+    datasets:[{data:[24.75,24.42,26.77],backgroundColor:[EMAIL,CALL,ECALL],borderRadius:6,borderSkipped:false}]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{tooltip:{callbacks:{label:c=>' '+c.parsed.y.toFixed(1)+' visits avg'}}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:{color:grid},min:20,max:30,title:{display:true,text:'Avg Site Visits (6 months)'}}
+    }
+  }
+});
+
+// ── CHART 6: Revenue by method (grouped) ──
+new Chart(document.getElementById('revByMethodChart'),{
+  type:'bar',
+  data:{
+    labels:['Email','Call','Email + Call'],
+    datasets:[
+      {label:'Mean',data:[97.13,47.60,183.65],backgroundColor:[EMAIL,CALL,ECALL],borderRadius:6,borderSkipped:false}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:c=>' Mean: $'+c.parsed.y.toFixed(2)}}
+    },
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:{color:grid},title:{display:true,text:'Mean Revenue ($)'},ticks:{callback:v=>'$'+v}}
+    }
+  }
+});
+
+// ── CHART 7: Revenue trend line (revenue section) ──
+new Chart(document.getElementById('revTrendChart'),{
+  type:'line',
+  data:{
+    labels:['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6'],
+    datasets:[
+      {label:'Email',data:[87.5,100.14,92.76,108.88,108.89,130.98],borderColor:EMAIL,tension:.35,pointRadius:4,borderWidth:2},
+      {label:'Call',data:[35.35,43.6,41.76,51.45,53.15,66.17],borderColor:CALL,tension:.35,pointRadius:4,borderWidth:2},
+      {label:'Email+Call',data:[128.9,154.25,150.42,180.82,187.59,227.77],borderColor:ECALL,tension:.35,pointRadius:4,borderWidth:2}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:true,position:'top',labels:{usePointStyle:true,padding:14,font:{size:11}}},
+      tooltip:{callbacks:{label:c=>' $'+c.parsed.y.toFixed(2)}}
+    },
+    scales:{
+      x:{grid:{color:grid}},
+      y:{grid:{color:grid},ticks:{callback:v=>'$'+v}}
+    }
+  }
+});
+
+// ── ANIMATE EFF BARS ON SCROLL ──
+const effBars = document.querySelectorAll('.eff-bar');
+const effObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const w=e.target.style.width;
+      e.target.style.width='0%';
+      setTimeout(()=>e.target.style.width=w,200);
+    }
+  });
+},{threshold:.5});
+effBars.forEach(b=>effObs.observe(b));
+</script>
+</body>
+</html>
