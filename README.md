@@ -25,7 +25,7 @@ https://gatemediang.github.io/sales-method-analysis
 | Revenue spread overall? | $32.54 – $238.32 · Mean: $93.93 |
 | Revenue spread by method? | Email $97 · Call $48 · Email+Call $184 |
 | Revenue change over time? | All methods grew week-on-week over 6 weeks |
-| Recommended method? | **Email + Call** — highest revenue AND highest efficiency |
+| Recommended method? | **Email + Call** — highest revenue per customer; **Email** is the most time-efficient |
 
 ---
 
@@ -59,7 +59,7 @@ https://gatemediang.github.io/sales-method-analysis
 |--------|---------|-----------|-----|-----|--------|
 | Email | $97.13 | $95.58 | $78.83 | $148.97 | ~6 min/customer |
 | Call | $47.60 | $49.07 | $32.54 | $71.36 | ~30 min/customer |
-| Email + Call | $183.65 | $184.74 | $122.11 | $238.32 | ~10 min/customer |
+| Email + Call | $183.65 | $184.74 | $122.11 | $238.32 | ~15 min/customer |
 
 ### 3. Revenue Over Time (Week 1 → Week 6)
 
@@ -75,11 +75,13 @@ All methods improved — product gained traction over the launch period.
 
 | Method | Rev/Customer | Hrs/Customer | Rev/Hour |
 |--------|-------------|--------------|---------|
-| Email | $97.13 | 0.10 | **$971/hr** |
-| Call | $47.60 | 0.50 | **$95/hr** |
-| Email + Call | $183.65 | 0.17 | **$1,080/hr** |
+| Email | $97.01 | 0.10 | **$970/hr** |
+| Call | $47.65 | 0.50 | **$95/hr** |
+| Email + Call | $183.80 | 0.25 | **$735/hr** |
 
-**Call is 11× less efficient than Email + Call per hour of team effort.**
+**Email earns the most per hour of team effort. Email + Call is second and earns almost 8× more per hour than Call alone.**
+
+*Hours per customer are assumptions (0.25 covers a 10-minute call plus the email work). Revenue per customer uses the cleaned data, with missing values filled, as in the notebook.*
 
 ### 5. Customer Characteristics (comparable across methods)
 - Average tenure: Email 5.0 yrs, Call 5.2 yrs, Email+Call 4.5 yrs — groups are similar
@@ -91,9 +93,9 @@ All methods improved — product gained traction over the launch period.
 
 | Action | Rationale |
 |--------|-----------|
-| ✅ **Scale Email + Call** | Highest revenue ($184) AND highest efficiency ($1,080/hr). Grow customer pool for this approach. |
-| ✅ **Keep Email as baseline** | Good revenue ($97) at minimal cost. Use as first-touch; upgrade to Email+Call for prospects. |
-| ❌ **Phase out Call-only** | Lowest revenue ($48) and highest time cost (30 min). Worst ROI by a factor of 11×. |
+| ✅ **Scale Email + Call** | Highest revenue per customer ($184) and strong efficiency ($735/hr). Grow customer pool for this approach. |
+| ✅ **Keep Email as baseline** | Good revenue ($97) and the highest revenue per hour ($970/hr). Use as first-touch; upgrade to Email+Call for prospects. |
+| ❌ **Phase out Call-only** | Lowest revenue ($48) and highest time cost (30 min). Lowest revenue per hour ($95/hr). |
 
 ---
 
