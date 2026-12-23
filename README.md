@@ -24,7 +24,7 @@ https://gatemediang.github.io/sales-method-analysis
 | How many customers per approach? | Email: 7,466 · Call: 4,962 · Email+Call: 2,572 |
 | Revenue spread overall? | $32.54 – $238.32 · Mean: $93.93 |
 | Revenue spread by method? | Email $97 · Call $48 · Email+Call $184 |
-| Revenue change over time? | All methods grew week-on-week over 6 weeks |
+| Revenue change over time? | All methods grew overall from week 1 to week 6, with a small dip in week 3 |
 | Recommended method? | **Email + Call** — highest revenue per customer; **Email** is the most time-efficient |
 
 ---
