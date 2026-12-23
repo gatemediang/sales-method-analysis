@@ -321,7 +321,7 @@ footer a{color:var(--amber);text-decoration:none}
     <div class="method-cards fade-up">
       <div class="method-card email">
         <div class="method-name">📧 Email</div>
-        <div class="method-time">~0 hrs effort / customer</div>
+        <div class="method-time">~6 min / customer</div>
         <p>Customers received a launch email and a follow-up three weeks later. Very low team effort — almost fully automated outreach with minimal resource requirement.</p>
       </div>
       <div class="method-card call">
@@ -331,7 +331,7 @@ footer a{color:var(--amber);text-decoration:none}
       </div>
       <div class="method-card ecall">
         <div class="method-name">📧📞 Email + Call</div>
-        <div class="method-time">~10 min / customer</div>
+        <div class="method-time">~15 min / customer</div>
         <p>Product email first, then a follow-up call a week later (~10 minutes). Combines low-effort email priming with a shorter, more targeted conversation.</p>
       </div>
     </div>
@@ -562,29 +562,29 @@ footer a{color:var(--amber);text-decoration:none}
     <div class="eff-grid fade-up">
       <div class="eff-card">
         <h3 style="font-family:var(--serif);font-size:20px;margin-bottom:6px">Revenue per Hour of Effort</h3>
-        <p style="font-size:13px;color:var(--mid);margin-bottom:20px">Assumed: Email ≈ 0.1 hrs, Call ≈ 0.5 hrs, Email+Call ≈ 0.17 hrs per customer</p>
+        <p style="font-size:13px;color:var(--mid);margin-bottom:20px">Assumed: Email ≈ 0.1 hrs, Call ≈ 0.5 hrs, Email+Call ≈ 0.25 hrs per customer (a 10-minute call plus the email work). Revenue uses the cleaned data, with missing values filled.</p>
         <div class="eff-row">
           <span class="eff-method"><span class="method-dot d-email"></span>Email</span>
-          <div class="eff-bar-wrap"><div class="eff-bar" style="width:82%;background:var(--email)"></div></div>
-          <span class="eff-val" style="color:var(--email)">$971/hr</span>
+          <div class="eff-bar-wrap"><div class="eff-bar" style="width:100%;background:var(--email)"></div></div>
+          <span class="eff-val" style="color:var(--email)">$970/hr</span>
         </div>
         <div class="eff-row">
           <span class="eff-method"><span class="method-dot d-call"></span>Call</span>
-          <div class="eff-bar-wrap"><div class="eff-bar" style="width:8%;background:var(--call)"></div></div>
+          <div class="eff-bar-wrap"><div class="eff-bar" style="width:10%;background:var(--call)"></div></div>
           <span class="eff-val" style="color:var(--call)">$95/hr</span>
         </div>
         <div class="eff-row">
           <span class="eff-method"><span class="method-dot d-ecall"></span>Em + Call</span>
-          <div class="eff-bar-wrap"><div class="eff-bar" style="width:100%;background:var(--emailcall)"></div></div>
-          <span class="eff-val" style="color:var(--emailcall)">$1,080/hr</span>
+          <div class="eff-bar-wrap"><div class="eff-bar" style="width:76%;background:var(--emailcall)"></div></div>
+          <span class="eff-val" style="color:var(--emailcall)">$735/hr</span>
         </div>
-        <div class="insight" style="margin-top:20px"><strong>Key Insight:</strong> Call generates the lowest revenue and consumes the most time — $95/hr vs $1,080/hr for Email + Call. Call is the least efficient method by a factor of 11×.</div>
+        <div class="insight" style="margin-top:20px"><strong>Key Insight:</strong> Email earns the most per hour of effort ($970/hr), while Email + Call earns the most per customer. Call is last on both: at $95/hr, it earns almost 8× less per hour than Email + Call ($735/hr).</div>
       </div>
 
       <div class="eff-card">
         <h3 style="font-family:var(--serif);font-size:20px;margin-bottom:18px">Summary Metrics</h3>
         <div class="mrow"><span class="mn">Highest revenue per customer</span><span class="mv green">Email + Call ($184)</span></div>
-        <div class="mrow"><span class="mn">Highest revenue per hour</span><span class="mv green">Email + Call ($1,080/hr)</span></div>
+        <div class="mrow"><span class="mn">Highest revenue per hour</span><span class="mv green">Email ($970/hr)</span></div>
         <div class="mrow"><span class="mn">Widest customer reach</span><span class="mv" style="color:var(--blue)">Email (7,466 customers)</span></div>
         <div class="mrow"><span class="mn">Lowest effort per customer</span><span class="mv" style="color:var(--blue)">Email (~6 min)</span></div>
         <div class="mrow"><span class="mn">Worst performing method</span><span class="mv" style="color:var(--red)">Call (revenue & efficiency)</span></div>
@@ -599,15 +599,15 @@ footer a{color:var(--amber);text-decoration:none}
       <div class="rec-grid">
         <div class="rec-item">
           <h4>✅ Scale Email + Call</h4>
-          <p>Highest revenue per customer ($184) AND highest revenue per hour ($1,080/hr). The 10-minute call following a primed email is highly efficient. Grow this method's customer pool.</p>
+          <p>Highest revenue per customer ($184) and strong revenue per hour ($735/hr). The 10-minute call after a primed email pays off when the team has time for it. Grow this method's customer pool.</p>
         </div>
         <div class="rec-item">
           <h4>✅ Keep Email as Baseline</h4>
-          <p>Second-best revenue ($97) at minimal effort. Reaches the most customers. Continue using Email as the default first-touch approach — then upgrade promising customers to Email + Call.</p>
+          <p>Second-best revenue ($97) and the highest revenue per hour ($970/hr). Reaches the most customers. Continue using Email as the default first-touch approach — then upgrade promising customers to Email + Call.</p>
         </div>
         <div class="rec-item">
           <h4>❌ Phase Out Call Only</h4>
-          <p>Lowest revenue ($48) and highest time cost (30 min/customer). Revenue per hour is 11× worse than Email + Call. The data does not justify continuing standalone calls for this product.</p>
+          <p>Lowest revenue ($48) and highest time cost (30 min/customer). Revenue per hour is almost 8× lower than Email + Call. The data does not justify continuing standalone calls for this product.</p>
         </div>
       </div>
     </div>
