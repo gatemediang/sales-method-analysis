@@ -33,7 +33,7 @@ https://gatemediang.github.io/sales-method-analysis
 
 ## 📊 Dataset
 
-**File:** `product_sales.csv` — 15,000 rows, 8 columns
+**File:** `data/product_sales.csv` — 15,000 rows, 8 columns
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -142,7 +142,7 @@ All methods improved — product gained traction over the launch period.
 
 ```bash
 pip install pandas numpy matplotlib seaborn
-# Open da_profesional.ipynb in DataLab or Jupyter and run all cells
+# Open da+profesional.ipynb in DataLab or Jupyter and run all cells
 ```
 
 ---
@@ -151,13 +151,13 @@ pip install pandas numpy matplotlib seaborn
 
 | File | Description |
 |------|-------------|
-| `sales_analysis.html` | Project showcase webpage |
-| `da_profesional.ipynb` | Full analysis notebook |
-| `product_sales.csv` | Raw dataset (15,000 records) |
-| `sales_clean.csv` | Cleaned dataset |
-| `Sales_Method_Analysis.pptx` | Stakeholder presentation |
+| `index.html` | Project showcase webpage |
+| `da+profesional.ipynb` | Full analysis notebook |
+| `data/product_sales.csv` | Raw dataset (15,000 records) |
+| `data/sales_clean.csv` | Cleaned dataset |
+| `data/Sales Method Analysis.pptx` | Stakeholder presentation |
 | `docs/sales_method_Analytics_Value_Report.pdf` | Value report for non-technical readers |
-| `README_sales.md` | This file |
+| `README.md` | This file |
 
 ---
 
