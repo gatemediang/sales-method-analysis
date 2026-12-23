@@ -9,6 +9,8 @@
 
 https://gatemediang.github.io/sales-method-analysis
 
+**[Read the value report (PDF)](docs/sales_method_Analytics_Value_Report.pdf)**: findings, what they are worth and recommended decisions, in plain English
+
 ---
 
 ## 📌 Project Overview
@@ -154,6 +156,7 @@ pip install pandas numpy matplotlib seaborn
 | `product_sales.csv` | Raw dataset (15,000 records) |
 | `sales_clean.csv` | Cleaned dataset |
 | `Sales_Method_Analysis.pptx` | Stakeholder presentation |
+| `docs/sales_method_Analytics_Value_Report.pdf` | Value report for non-technical readers |
 | `README_sales.md` | This file |
 
 ---
